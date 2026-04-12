@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa de Vó - Confeitaria Artesanal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'terracota': '#C65D3B',
+                        'terracota-light': '#E07A5F',
+                        'sage': '#87A878',
+                        'sage-light': '#A8C686',
+                        'cream': '#F5F1E8',
+                        'cream-dark': '#E8E0D0',
+                        'coffee': '#4A3728',
+                        'coffee-light': '#6B4E3D',
+                        'gold': '#D4A574'
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .font-serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .sketch-border {
+            border: 2px solid #4A3728;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        }
+        
+        .sketch-border-sm {
+            border: 1.5px solid #4A3728;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        }
+        
+        .paper-texture {
+            background-color: #F5F1E8;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23C65D3B' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        
+        .blob-shape-2 {
+            border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        }
+        
+        .product-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, #ffffff 0%, #F5F1E8 100%);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px) rotate(1deg);
+            box-shadow: 0 25px 50px -12px rgba(74, 55, 40, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #C65D3B 0%, #E07A5F 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(198, 93, 59, 0.3);
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #C65D3B 50%, transparent 100%);
+        }
+        
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .gentle-float {
+            animation: gentle-float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="paper-texture text-coffee">
+
+    <!-- Header -->
+    <nav class="fixed top-0 w-full bg-cream/95 backdrop-blur-md z-50 border-b-2 border-coffee/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#inicio" class="font-serif text-2xl sm:text-3xl font-bold text-coffee tracking-wide">
+                    Casa de Vó
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-coffee-light hover:text-terracota transition-colors text-sm tracking-wider uppercase font-medium">Início</a>
+                    <a href="#cardapio" class="text-coffee-light hover:text-terracota transition-colors text-sm tracking-wider uppercase font-medium">Cardápio</a>
+                    <a href="#historia" class="text-coffee-light hover:text-terracota transition-colors text-sm tracking-wider uppercase font-medium">História</a>
+                    <a href="#contato" class="text-coffee-light hover:text-terracota transition-colors text-sm tracking-wider uppercase font-medium">Contato</a>
+                </div>
+                <button class="md:hidden text-coffee text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <div class="absolute top-20 -left-20 w-96 h-96 bg-sage/20 blob-shape gentle-float"></div>
+        <div class="absolute bottom-20 -right-20 w-80 h-80 bg-terracota/10 blob-shape-2 gentle-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="mb-8">
+                <span class="inline-block px-4 py-2 bg-sage/20 text-sage font-medium text-xs tracking-widest uppercase rounded-full mb-6">
+                    Desde 1985
+                </span>
+            </div>
+            
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-coffee mb-6 leading-none">
+                Receitas de
+                <span class="block text-terracota italic">Família</span>
+            </h1>
+            
+            <div class="divider w-32 mx-auto my-8"></div>
+            
+            <p class="text-lg sm:text-xl text-coffee-light max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Bolos artesanais e doces feitos com as receitas que a vó guardou por anos. 
+                Cada mordida é uma viagem no tempo.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#cardapio" class="btn-primary text-white px-10 py-4 rounded-full font-medium tracking-wide sketch-border-sm">
+                    <i class="fas fa-book-open mr-2"></i>Ver Cardápio
+                </a>
+                <a href="#contato" class="px-10 py-4 rounded-full font-medium tracking-wide border-2 border-coffee text-coffee hover:bg-coffee hover:text-cream transition-all">
+                    <i class="fas fa-phone mr-2"></i>Fazer Pedido
+                </a>
+            </div>
+            
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <div class="w-6 h-10 border-2 border-coffee/30 rounded-full flex justify-center pt-2">
+                    <div class="w-1 h-2 bg-coffee/50 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cardápio Section -->
+    <section id="cardapio" class="py-20 md:py-32 bg-white relative">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-coffee/20 to-transparent"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-terracota font-medium text-xs tracking-widest uppercase">Nossas Especialidades</span>
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-coffee mt-3">
+                    O Que Preparamos
+                </h2>
+                <div class="flex items-center justify-center gap-4 mt-6">
+                    <div class="h-px w-12 bg-terracota/30"></div>
+                    <i class="fas fa-star text-gold text-sm"></i>
+                    <div class="h-px w-12 bg-terracota/30"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                <!-- Bolos de Pote -->
+                <div class="product-card sketch-border p-8 relative group">
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-sage/20 blob-shape flex items-center justify-center">
+                        <i class="fas fa-jar text-sage text-xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-terracota/10 rounded-full flex items-center justify-center sketch-border-sm">
+                            <i class="fas fa-jar-wheat text-terracota text-3xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-coffee mb-3">Bolos de Pote</h3>
+                        <p class="text-coffee-light text-sm leading-relaxed mb-6">
+                            Camadas generosas de bolo caseiro com cremes artesanais. 
+                            Sabores tradicionais e especiais da casa.
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Brigadeiro</span>
+                                <span class="font-medium text-coffee">R$ 14</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Ninho com Morango</span>
+                                <span class="font-medium text-coffee">R$ 16</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Doce de Leite</span>
+                                <span class="font-medium text-coffee">R$ 15</span>
+                            </div>
+                        </div>
+                        <button class="w-full py-3 border-2 border-terracota/30 text-terracota rounded-full text-sm font-medium hover:bg-terracota hover:text-white transition-all">
+                            Quero Esse!
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Doces Finos -->
+                <div class="product-card sketch-border p-8 relative group">
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-terracota/20 blob-shape-2 flex items-center justify-center">
+                        <i class="fas fa-candy-cane text-terracota text-xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-gold/20 rounded-full flex items-center justify-center sketch-border-sm">
+                            <i class="fas fa-cookie-bite text-gold text-3xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-coffee mb-3">Doces Finos</h3>
+                        <p class="text-coffee-light text-sm leading-relaxed mb-6">
+                            Brigadeiros gourmet, beijinhos, olhos de sogra e doces 
+                            que só a vó sabe fazer direito.
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Brigadeiro Belga</span>
+                                <span class="font-medium text-coffee">R$ 4,50</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Beijinho Tradicional</span>
+                                <span class="font-medium text-coffee">R$ 3,50</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Olho de Sogra</span>
+                                <span class="font-medium text-coffee">R$ 5</span>
+                            </div>
+                        </div>
+                        <button class="w-full py-3 border-2 border-terracota/30 text-terracota rounded-full text-sm font-medium hover:bg-terracota hover:text-white transition-all">
+                            Quero Esse!
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Bolos de Festa -->
+                <div class="product-card sketch-border p-8 relative group">
+                    <div class="absolute -top-4 -right-4 w-16 h-16 bg-gold/20 blob-shape flex items-center justify-center">
+                        <i class="fas fa-cake-candles text-gold text-xl"></i>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-20 h-20 mx-auto mb-6 bg-sage/20 rounded-full flex items-center justify-center sketch-border-sm">
+                            <i class="fas fa-cake text-sage text-3xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-coffee mb-3">Bolos de Festa</h3>
+                        <p class="text-coffee-light text-sm leading-relaxed mb-6">
+                            Bolos personalizados para casamentos, aniversários e eventos. 
+                            Decoração artesanal e sabores únicos.
+                        </p>
+                        <div class="space-y-2 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Bolo Simples (1kg)</span>
+                                <span class="font-medium text-coffee">R$ 120</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Bolo Decorado (2kg)</span>
+                                <span class="font-medium text-coffee">R$ 250</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-coffee-light">Topo de Bolo</span>
+                                <span class="font-medium text-coffee">Consulte</span>
+                            </div>
+                        </div>
+                        <button class="w-full py-3 border-2 border-terracota/30 text-terracota rounded-full text-sm font-medium hover:bg-terracota hover:text-white transition-all">
+                            Quero Esse!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- História Section -->
+    <section id="historia" class="py-20 md:py-32 bg-cream relative overflow-hidden">
+        <div class="absolute inset-0 opacity-50">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 20% 50%, rgba(135, 168, 120, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(198, 93, 59, 0.1) 0%, transparent 50%);"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="sketch-border bg-white p-8 relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-terracota/10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-heart text-terracota"></i>
+                            </div>
+                            <span class="text-terracota font-medium text-xs tracking-widest uppercase">Nossa História</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-coffee mb-6">
+                            Feito com as mãos, <span class="text-terracota italic">servido com o coração</span>
+                        </h2>
+                        <p class="text-coffee-light leading-relaxed mb-4">
+                            A Casa de Vó nasceu das receitas que Dona Maria guardou por mais de 40 anos. 
+                            Cada doce carrega não apenas ingredientes, mas histórias de domingos em família, 
+                            aniversários memoráveis e o cheiro inconfundível de casa.
+                        </p>
+                        <p class="text-coffee-light leading-relaxed mb-6">
+                            Hoje, a neta continua o legado, preparando cada bolo e doce com a mesma 
+                            dedicação que a vó ensinou. Sem pressa, sem conservantes, apenas amor 
+                            e os melhores ingredientes.
+                        </p>
+                        
+                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-coffee/10">
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-bold text-terracota">40+</div>
+                                <div class="text-xs text-coffee-light">Anos de Receitas</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-bold text-terracota">100%</div>
+                                <div class="text-xs text-coffee-light">Artesanal</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-serif font-bold text-terracota">2k+</div>
+                                <div class="text-xs text-coffee-light">Clientes Felizes</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 w-full h-full border-2 border-terracota/20 sketch-border -z-0"></div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="sketch-border bg-sage/10 p-6 text-center">
+                        <i class="fas fa-wheat-awn text-sage text-3xl mb-3"></i>
+                        <h4 class="font-serif text-lg font-bold text-coffee mb-1">Ingredientes Naturais</h4>
+                        <p class="text-xs text-coffee-light">Farinha orgânica, ovos caipiras, leite fresco</p>
+                    </div>
+                    <div class="sketch-border bg-terracota/10 p-6 text-center mt-8">
+                        <i class="fas fa-clock text-terracota text-3xl mb-3"></i>
+                        <h4 class="font-serif text-lg font-bold text-coffee mb-1">Feito na Hora</h4>
+                        <p class="text-xs text-coffee-light">Preparado no dia do pedido, sempre fresquinho</p>
+                    </div>
+                    <div class="sketch-border bg-gold/10 p-6 text-center -mt-4">
+                        <i class="fas fa-leaf text-gold text-3xl mb-3"></i>
+                        <h4 class="font-serif text-lg font-bold text-coffee mb-1">Sem Conservantes</h4>
+                        <p class="text-xs text-coffee-light">Receitas limpas, sabor natural</p>
+                    </div>
+                    <div class="sketch-border bg-coffee/5 p-6 text-center mt-4">
+                        <i class="fas fa-hand-holding-heart text-coffee text-3xl mb-3"></i>
+                        <h4 class="font-serif text-lg font-bold text-coffee mb-1">Apoio Local</h4>
+                        <p class="text-xs text-coffee-light">Ingredientes de produtores da região</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-coffee text-cream py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <h3 class="font-serif text-3xl font-bold mb-4">Casa de Vó</h3>
+                    <p class="text-cream/70 text-sm leading-relaxed mb-6">
+                        Confeitaria artesanal que preserva o sabor da tradição. 
+                        Cada doce conta uma história de amor e dedicação.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center hover:bg-terracota hover:border-terracota transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center hover:bg-terracota hover:border-terracota transition-all">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-cream/30 flex items-center justify-center hover:bg-green-500 hover:border-green-500 transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold mb-6 text-gold">Fale Conosco</h4>
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i class="fab fa-whatsapp text-sage mt-1"></i>
+                            <div>
+                                <p class="text-cream/70">WhatsApp</p>
+                                <p class="font-medium">(11) 98765-4321</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-envelope text-sage mt-1"></i>
+                            <div>
+                                <p class="text-cream/70">Email</p>
+                                <p class="font-medium">oi@casadevo.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-location-dot text-sage mt-1"></i>
+                            <div>
+                                <p class="text-cream/70">Local</p>
+                                <p class="font-medium">São Paulo, SP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hours -->
+                <div>
+                    <h4 class="font-serif text-xl font-bold mb-6 text-gold">Horário</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-cream/70">Segunda - Sexta</span>
+                            <span class="font-medium">9h às 18h</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-cream/70">Sábado</span>
+                            <span class="font-medium">9h às 15h</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-cream/70">Domingo</span>
+                            <span class="font-medium">Fechado</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-cream/10 rounded-lg">
+                        <p class="text-xs text-cream/70">
+                            <i class="fas fa-info-circle mr-2 text-terracota"></i>
+                            Encomendas com 48h de antecedência
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-cream/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-cream/50 text-sm">
+                    © 2024 Casa de Vó. Feito com <i class="fas fa-heart text-terracota mx-1"></i> em SP
+                </p>
+                <p class="text-cream/50 text-xs">
+                    Receitas de família desde 1985
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5511987654321" target="_blank" 
+       class="fixed bottom-6 right-6 z-50 bg-green-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
